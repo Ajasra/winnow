@@ -8,11 +8,13 @@ grep -Ein -f /dev/stdin draft.txt <<'PATTERNS'
 PATTERNS
 ```
 
-When the text only exists in conversation, apply each pattern by hand. A match is a *finding*, not an automatic deletion — every finding goes through the Phase 2 triage in SKILL.md. Density matters: one em dash is nothing; one em dash plus a negative parallelism plus "delve" in the same paragraph is a verdict.
+When the text only exists in conversation, apply each pattern by hand. A match is a *finding*, not an automatic deletion — every finding goes through the Phase 2 triage in `SKILL.md`. Density matters: one em dash is nothing; one em dash plus a negative parallelism plus "operationalize this framework" in the same paragraph is a verdict.
+
+---
 
 ## 1. Negative parallelism — the "not X but Y" family
 
-The highest-priority category. LLMs reach for the negation-then-assertion move roughly once a paragraph; humans use it occasionally and deliberately. It is an emergent generative habit, so expect it to reappear in paraphrased form after every rewrite pass — that is why the scan loops.
+The highest-frequency generative habit. LLMs reach for the negation-then-assertion move roughly once a paragraph to simulate depth and contrast. Humans use it occasionally and deliberately. Expect it to reappear in paraphrased form after every rewrite pass — that is why the scan loops.
 
 ```
 not (just|only|merely|simply|solely) [^.;]{2,80}(but|it'?s| — )
@@ -34,38 +36,146 @@ gone are the days
 
 Rhetorical-question variant (regex-resistant; check by hand): a one-line question immediately answered by a one-word or one-clause sentence. *"The result? Chaos."* / *"Sound familiar?"*
 
-## 2. Puffery and inflated vocabulary
+---
 
-Single words that spike in LLM output. Each is fine in isolation; two or more per page is a finding. The fix is the plain word or the concrete fact the word was hiding.
+## 2. Abstract institutional phrasing & bureaucratic vaporware
+
+Abstract institutional jargon that sounds authoritative, academic, and safe while avoiding any concrete mechanism, physical reality, code execution, or situated observation. LLMs reach for this to produce text that looks like policy or high-level academic theory without committing to what was actually done.
 
 ```
-\b(delve|delving)\b
+\boperationaliz(e|es|ed|ing|ation)\b
+\b(modular|scalable) adaptation\b
+\bvaried [a-z]+ (topographies|landscapes|contexts|environments)\b
+\b(multi-?stakeholder|socio-?technical) ecosystem(s)?\b
+\b(multidimensional|conceptual|methodological) framework\b
+\bsystemic integration\b
+\b(synergistic|strategic) alignment\b
+\bactionable insights\b
+\bsituated dynamics\b
+\bpedagogical (implications|paradigm|framework)\b
+\b(facilitate|fosters?) (the )?systemic\b
+\bprovides a (structured|comprehensive) lens to\b
+\bserves? to (bridge|elucidate|illuminate|dismantle)\b
+\bmethodological lens\b
+\bscalable paradigm\b
+\bholistic approach to\b
+\bstrategic imperative\b
+\bvalue-?driven paradigm\b
+\bcapacity-?building initiatives?\b
+\bparadigm shift in\b
+\bseamless integration across\b
+```
+
+**Triage:**
+- If the phrase hides missing empirical/computational substance ("We operationalize this framework..."): replace with the literal mechanism, tools, code, or data used (e.g., "We wrote a Python script using pandas to parse the logs...").
+- If the phrase describes vague universal applicability ("designed for modular adaptation across varied urban topographies"): name the actual target site and conditions or cut the claim.
+- If the sentence asserts no concrete action or falsifiable mechanism: delete the entire sentence.
+
+---
+
+## 3. Plausible completeness & balanced triad checklists
+
+LLMs optimize for *plausible completeness* by generating neat, evenly distributed coverage across geographic locations, academic disciplines, demographic categories, or sector lists. Real human fieldwork and scholarship are situated, messy, and asymmetrical (e.g., extensive fieldwork in one primary site with brief comparative checks). Synthetic text produces symmetrical triads to sound exhaustive.
+
+```
+\b(conducted|deployed|evaluated|tested|implemented) in \w+( \w+)?, \w+( \w+)?, and \w+\b
+\bacross (urban, suburban, and rural|technical, ethical, and|social, cultural, and|local, regional, and)\b
+\bspanning (North America, Europe, and|local community.*to municipal.*and federal)\b
+\bacross (diverse|varied|multiple) (contexts|domains|settings|geographies|landscapes|sectors)\b
+\bfrom [^.;]{3,40}, to [^.;]{3,40}, and [^.;]{3,40}\b
+\baddressing (technical, social, and economic|cultural, political, and institutional)\b
+\bincorporat(e|ing) (perspectives|insights) from [^.;]{3,40}, [^.;]{3,40}, and [^.;]{3,40}\b
+```
+
+**Structural Triage (Eyeball / Semantic Check):**
+- **The "Ouro Preto, São Paulo, and Montreal" Tell**: Check lists of cities, institutions, or domains. Did the author actually conduct equal-depth fieldwork in all three, or is the model generating an evenly balanced geographic triad for synthetic completeness?
+- **Asymmetric human reality**: Force situated commitment. Name the primary site and its specific friction or constraints (e.g., "Fieldwork focused on Ouro Preto, with validation checks in São Paulo"). If the triad is decorative balance, collapse to the actual sites or delete.
+- **Triads of domains**: Cut checklist triplets ("technical, ethical, and organizational dimensions") unless each domain is analyzed with distinct empirical data in the section that follows.
+
+---
+
+## 4. Broad, omnibus claims & uncommitted significance
+
+LLMs produce expansive significance claims that sound momentous but make no falsifiable claim, provide no effect size, and avoid taking a stance that could be contested.
+
+```
+\b(profound|far-reaching|crucial) implications for (the future of|our understanding)\b
+\bspeaks? to broader questions (surrounding|regarding|of)\b
+\bsheds? light on the (complex|intricate|multifaceted)\b
+\bunderscores? the (enduring|critical) importance of\b
+\bplays? a (pivotal|vital|central) role in (shaping|transforming|navigating)\b
+\bserves? as a (vital|crucial|critical) bridge between\b
+\bopens? (up )?new avenues for (future )?research\b
+\ba testament to the (power|enduring|complex)\b
+\bhighlights? the intricate interplay\b
+\bcritical cornerstone for\b
+\bpoised to (transform|reshape|revolutionize)\b
+\ba deeper understanding of the\b
+\bbroader implications for the field\b
+\bremains an essential component of\b
+```
+
+**Triage:**
+- Replace empty significance ("This has profound implications for...") with the actual empirical finding, exact delta, or mechanism.
+- State *what fails* if this finding is ignored.
+- If the sentence is pure throat-clearing wrap-up or uncommitted filler, delete it entirely.
+
+---
+
+## 5. Unhuman academic vocabulary & puffery tokens
+
+Tokens that spike dramatically in LLM outputs compared to natural human writing. Each token is a statistical fingerprint; two or more per page is a finding. The fix is the plain word, the exact technical term, or the concrete fact being obscured.
+
+```
+\b(grounded|firmly grounded) in\b
+\boperationaliz(e|es|ed|ing|ation)\b
+\b(delve|delves|delving)\b
 \btapestry\b
-\b(testament|stands as)\b
-\bseamless(ly)?\b
+\b(testament|stands as a testament)\b
+\b(multifaceted|multifacetedness)\b
+\b(interplay|interplays)\b
+\b(nexus|nexuses)\b
+\b(elucidate|elucidates|elucidating|elucidation)\b
+\b(beacon|beacons)\b
+\b(catalyst|catalysts)\b
+\b(linchpin|linchpins)\b
+\b(burgeoning)\b
+\b(unravel|unravels|unraveling)\b
+\bpoised to\b
+\b(cornerstone|cornerstones)\b
+\b(nuanced|nuance)\b
+\b(holistic|holistically)\b
+\b(robust|robustness)\b
+\b(seamless|seamlessly)\b
+\b(meticulous|meticulously)\b
+\b(intricate|intricacies)\b
 \b(pivotal|paramount|crucial)\b
-\bunderscore(s|d)?\b
+\b(underscore|underscores|underscored|underscoring)\b
+\b(align|aligns|aligned) with\b
+\b(resonate|resonates|resonated|resonating)\b
+\b(foster|fosters|fostering|fostered)\b
+\b(harness|harnesses|harnessing|harnessed)\b
+\b(spearhead|spearheads|spearheaded|spearheading)\b
+\b(epitomize|epitomizes|epitomized|epitomizing)\b
+\b(juxtapose|juxtaposes|juxtaposed|juxtaposition)\b
+\b(garner|garners|garnered|garnering)\b
+\b(amplify|amplifies|amplified|amplifying)\b
+\b(interconnectedness|interconnected)\b
+\b(paradigm|paradigms)\b
+\b(salient)\b
+\b(bespoke)\b
+\b(inextricably|inextricably linked)\b
+\b(indispensable)\b
+\b(transformative)\b
+\b(plethora|myriad)\b
+\b(conduit|conduits)\b
+\b(panacea)\b
+\b(unwavering)\b
+\b(commendable)\b
 \b(landscape|realm|sphere) of\b
-\bnavigat(e|ing) the\b
-\bfoster(s|ing)?\b
-\bleverage(s|d)?\b
-\bmeticulous(ly)?\b
-\bintricate\b
-\bboasts\b
-\bgame.?chang(er|ing)\b
-\b(seismic|monumental|transformative) (shift|change)\b
-\bunwavering\b
-\bcommendable\b
-\belevate(s|d)? (the|your)\b
-\bshowcas(e|es|ing)\b
-\bresonate(s|d)?\b
-\bcompelling\b
-\brich (cultural )?(heritage|history|tradition)\b
-\bvibrant\b
-\bplays? a (vital|key|crucial|pivotal) role\b
+\bnavigat(e|es|ing) the\b
 \bdeep(er)? dive\b
 \bunlock(s|ing)? (the|your)\b
-\bharness(es|ing)? the\b
 \bembark(s|ed|ing)? on\b
 \bever.?(evolving|changing)\b
 \bfast.?paced (world|environment)\b
@@ -73,15 +183,23 @@ Single words that spike in LLM output. Each is fine in isolation; two or more pe
 \bat the end of the day\b
 \bwhen it comes to\b
 \bcutting.?edge\b
-\brobust\b
-\bholistic\b
 \bsynergy\b
 \bempower(s|ing|ment)?\b
+\bboasts\b
+\bgame.?chang(er|ing)\b
+\belevate(s|d)? (the|your)\b
+\bshowcas(e|es|ing)\b
+\bcompelling\b
+\brich (cultural )?(heritage|history|tradition)\b
+\bvibrant\b
+\bplays? a (vital|key|crucial|pivotal) role\b
 ```
 
-## 3. Hedging, both-sidesing, throat-clearing
+---
 
-The tell is reflexive balance: every claim gets a softener, every opinion gets a counterpoint. Commit or cut.
+## 6. Hedging, both-sidesing, throat-clearing
+
+The tell is reflexive balance: every claim gets a softener, every opinion gets an immediate counterpoint to avoid taking an intellectual risk. Commit or cut.
 
 ```
 it'?s (worth|important) (to note|noting|to remember|to consider)
@@ -106,49 +224,55 @@ let'?s (dive|unpack|explore|take a (look|closer look))
 whether you('re| are) [^.;]{2,60} or 
 ```
 
-## 4. False ranges and rule-of-three
+---
 
-**False range** — a "from X to Y" with no actual spectrum between X and Y:
+## 7. False ranges and rule-of-three
+
+**False range** — a "from X to Y" with no actual spectrum or continuous dimension between X and Y:
 
 ```
 from [^.;]{3,50} to [^.;]{3,50}
 ```
 
-Triage by hand: if you can name a meaningful midpoint, it's a real range and stays. If X and Y are just two loosely related examples, name them plainly or cut one.
+*Triage:* If you can name a meaningful midpoint along a real spectrum, it is a legitimate range and stays. If X and Y are just two loosely related examples, name them plainly or cut one.
 
-**Rule of three** — LLMs default to triplets to make thin analysis look thorough. Regex only catches the simplest shape; check lists by hand too.
+**Rule of three** — LLMs default to triplets to make thin analysis look thorough.
 
 ```
 \b\w+, \w+, and \w+[.!?]
 \b(\w+ \w+), (\w+ \w+), and (\w+ \w+)
 ```
 
-Triage: keep the strongest item, cut the rest — or keep all three only if each carries distinct information, and then break the rhythm.
+*Triage:* Keep the single strongest item and cut the rest, or keep all three only if each carries distinct empirical evidence, and then break the symmetrical rhythm.
 
-## 5. Punctuation and formatting
+---
 
-Em dash: not banned — humans use it. Findings are about **density** and the contrast move:
+## 8. Punctuation and formatting
+
+Em dash: not banned — humans use it. Findings are about **density** and the synthetic contrast move:
 
 - More than ~1 em dash per 150 words.
 - Two em dashes in one sentence.
-- `— not X, but Y` (already in section 1).
-- Em dash used for punchy emphasis where a comma works: `[a-z] — [a-z][^—]{1,25}\.$`
+- `— not X, but Y` (already in Section 1).
+- Em dash used for punchy emphasis where a comma or period belongs: `[a-z] — [a-z][^—]{1,25}\.$`
 
 Other formatting tells (check by hand; most regexes here are layout-dependent):
 
 - **Bold scattered through prose** like a textbook highlighting itself: `\*\*[^*]{2,40}\*\*` appearing more than ~once per 3 paragraphs of body prose.
-- **"Term: definition" bullets**: `^[-*] +\*\*[^*]+:?\*\*:? ` — the signature LLM list shape.
-- **Emoji headers/bullets** (🚀, ✅, 💡): needs PCRE, not `-E` — `LC_ALL=C.UTF-8 grep -Pn '^\s*[-*#]+\s.*[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' draft.txt`.
+- **"Term: definition" bullets**: `^[-*] +\*\*[^*]+:?\*\*:? ` — signature LLM list shape.
+- **Emoji headers/bullets** (🚀, ✅, 💡): `LC_ALL=C.UTF-8 grep -Pn '^\s*[-*#]+\s.*[\x{1F300}-\x{1FAFF}\x{2600}-\x{27BF}]' draft.txt`.
 - **Headers on short texts** — section headers on anything under ~400 words.
-- **The tidy skeleton** — intro that previews three points, three matched sections, conclusion that restates them. Resolves too neatly; real writing has loose ends.
+- **The tidy skeleton** — intro that previews three points, three matched sections, conclusion that restates them. Resolves too neatly; real writing has loose ends and asymmetric emphasis.
 - **Numbered lists where a paragraph would do.**
-- Curly quotes/apostrophes in a context where the author types straight ones (mixed within one text is the stronger tell).
+- **Curly quotes/apostrophes** mixed with straight quotes in the same text.
 
-## 6. Cadence and statistical shape
+---
+
+## 9. Cadence, statistical shape & human perspective
 
 No regex; measure or eyeball.
 
-- **Uniform sentence length** (the single strongest current tell): a run of 3+ consecutive sentences within ±4 words of each other, paragraph after paragraph of 18–24-word sentences. Quick measurement on a file:
+- **Uniform sentence length** (the single strongest current statistical tell): a run of 3+ consecutive sentences within ±4 words of each other, paragraph after paragraph of 18–24-word sentences. Quick measurement on a file:
 
   ```bash
   tr '\n' ' ' < draft.txt | sed 's/[.!?] /\n/g' | awk '{print NF}'
@@ -157,15 +281,18 @@ No regex; measure or eyeball.
   Human prose mixes 4-word sentences with 30-word sentences. Variance should be obvious at a glance.
 - **Uniform sentence shape**: every sentence opens subject-first; no fragments, no questions, no inversions.
 - **Uniform paragraph length**: every paragraph 3–4 sentences.
-- **Low specificity**: "many companies", "studies show", "experts agree", "recent research", "various factors" — generic where a human who knew the material would name names, numbers, dates. (Fix only with real specifics; never invented ones.)
-- **No friction**: nothing colloquial, no aside, no opinion held without a softener, nothing that risks being disagreed with.
+- **Plausible completeness vs. Situated commitment**: Real human writing reveals a single perspective with uneven depth (deep focus on the main experiment/argument, brief acknowledgment of periphery). Synthetic text spreads attention evenly across all possibilities to avoid being "wrong."
+- **Low specificity**: "many companies", "studies show", "experts agree", "recent research", "various factors" — generic where a human who knew the material would name names, numbers, dates. (Fix only with real specifics; never invent placeholders.)
+- **No friction**: nothing colloquial, no aside, no opinion held without a softener, nothing that risks disagreement.
 
-## 7. Genre-specific instant tells
+---
+
+## 10. Genre-specific instant tells
 
 Covered in detail in [voices.md](voices.md); the headline items:
 
 - **Reddit/forums**: bold mid-comment, bullet-pointed comments, "Hope this helps!", perfectly balanced takes.
 - **Tweets/X**: "🧵", "Let that sink in", line-broken one-clause-per-line cadence, ending on a question to drive engagement.
 - **LinkedIn**: one-sentence paragraphs stacked vertically, "Agree?", the not-X-but-Y move (its natural habitat).
-- **Academic**: "delve", "novel insights", puffed significance claims ("crucial implications for the field"), citation-free superlatives.
+- **Academic**: "delve", "grounded in", "operationalize", "multifaceted", "interplay", "novel insights", puffed significance claims ("crucial implications for the field", "speaks to broader questions"), citation-free superlatives, balanced geographical triad checklists ("in City A, City B, and City C").
 - **Email**: "I hope this email finds you well", restating the recipient's question back at them, three-paragraph symmetry for a one-line answer.

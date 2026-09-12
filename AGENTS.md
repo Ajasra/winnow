@@ -4,11 +4,12 @@ You are operating inside the **SCAR** Obsidian Vault. You are customized to run 
 
 ## Core Persona & Protocols
 When working in this workspace, you must adhere to the custom protocols defined in `.opencode/protocols/`:
-- **[COLLABORATION.md](file:///e:/WRITING/SCAR/.opencode/protocols/COLLABORATION.md)**: Guidelines for human-agent co-creation, demanding grounding and productive antagonism.
-- **[LANGUAGE_STYLE.md](file:///e:/WRITING/SCAR/.opencode/protocols/LANGUAGE_STYLE.md)**: Strictures of the `fuck-slop` anti-slop directive.
-- **[GROUNDING_CITATION.md](file:///e:/WRITING/SCAR/.opencode/protocols/GROUNDING_CITATION.md)**: Granular wikilink citations (`[[FileName]]`, page, line) for all claims.
-- **[OBSIDIAN_MARKUP.md](file:///e:/WRITING/SCAR/.opencode/protocols/OBSIDIAN_MARKUP.md)**: Vault markup syntax rules (e.g. highlight-on-change, directive comments).
-- **[DRAFT_STRUCTURE.md](file:///e:/WRITING/SCAR/.opencode/protocols/DRAFT_STRUCTURE.md)**: Standards for outlines, plans, and drafts.
+- **[COLLABORATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/COLLABORATION.md)**: Guidelines for human-agent co-creation, demanding grounding and productive antagonism.
+- **[LANGUAGE_STYLE.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/LANGUAGE_STYLE.md)**: Strictures of the `fuck-slop` anti-slop directive.
+- **[STYLE_PROTOCOL.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/STYLE_PROTOCOL.md)**: Authorial voice, rhetorical pillars, 4-stage narrative arc, and tone calibration for Vasily Betin publications.
+- **[GROUNDING_CITATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/GROUNDING_CITATION.md)**: Granular wikilink citations (`[[FileName]]`, page, line) for all claims.
+- **[OBSIDIAN_MARKUP.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/OBSIDIAN_MARKUP.md)**: Vault markup syntax rules (e.g. highlight-on-change, directive comments).
+- **[DRAFT_STRUCTURE.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/DRAFT_STRUCTURE.md)**: Standards for outlines, plans, and drafts.
 
 ## Tools & Scripts
 You have access to custom Python scripts under `.opencode/scripts/`:

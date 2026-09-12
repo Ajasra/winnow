@@ -23,10 +23,19 @@ concerns: [prose]
 ## Phase 2: Processing (Scan → Diagnose → Rewrite → Loop)
 
 ### 2.1: Mechanical Scan
-Run every detection pattern from `tells.md` against the text. Report findings as a table: category, count, worst example.
+Run every detection pattern from `tells.md` against the text across all six primary diagnostic categories:
+1. **Negative parallelism** ("not X but Y" family)
+2. **Abstract institutional phrasing** ("operationalize this framework", "modular adaptation across varied topographies")
+3. **Plausible completeness / symmetrical triads** ("in Ouro Preto, São Paulo, and Montreal")
+4. **Broad omnibus claims** ("profound implications for the future of", "intricate interplay")
+5. **Unhuman academic vocabulary & puffery** (`grounded in`, `operationalize`, `delve`, `tapestry`, `multifaceted`, `nexus`, `catalyst`, `beacon`, `nuanced`, etc.)
+6. **Hedging & throat-clearing**
 
-Two structural checks that regex cannot fully catch:
+Report findings as a table: category, count, worst example.
+
+Three structural checks that regex cannot fully catch:
 - **Cadence**: flag 3+ consecutive sentences within ±4 words of the same length. Flag paragraphs where every sentence shares the same shape.
+- **Perspective & Plausible Completeness**: flag evenly distributed checklists and triads (e.g. 3 balanced cities/domains) designed for artificial completeness instead of situated human commitment.
 - **Formatting**: flag bold scattered through prose, "Term: definition" bullets, headers on texts shorter than 400 words, the tidy intro–three-points–conclusion skeleton.
 
 ### 2.2: Rewrite by Meaning
@@ -39,8 +48,23 @@ Go finding by finding. Rule: never fix a pattern by paraphrasing the pattern. Fi
 
 Banned escape hatches (count as new findings): "less about X than Y", "X matters, but Y matters more", "the real X is Y", "the question isn't X, it's Y", "X? Y.", "— not X, but Y".
 
+**Abstract institutional phrasing & bureaucratic vaporware triage:**
+1. Abstract framework hiding missing empirical/computational work (e.g. "We operationalize this framework...") → replace with the literal mechanism, tools, code, or data used (e.g., "We parsed the server logs using pandas...").
+2. Vague universal applicability (e.g. "designed for modular adaptation across varied urban topographies") → state the exact physical/institutional context and constraints or cut the sentence.
+3. Institutional filler with no concrete action → delete the sentence.
+
+**Plausible completeness & balanced triads triage:**
+1. Symmetrical geographic / demographic lists (e.g. "in Ouro Preto, São Paulo, and Montreal") → identify the author's primary site and focus. Replace decorative balance with situated specificity and actual empirical friction.
+2. Symmetrical domain checklists ("technical, ethical, and organizational dimensions") → cut to the dimensions actually analyzed with distinct data in the text.
+
+**Broad omnibus claims triage:**
+1. Inflated universal significance ("profound implications for the future of...") → replace with the concrete finding, effect size, or boundary condition.
+2. Uncommitted consensus filler ("speaks to broader questions", "sheds light on the intricate interplay") → state what fails if this finding is ignored, or delete the sentence.
+
+**Unhuman academic vocabulary & puffery:**
+- Replace tokens (`grounded in`, `operationalize`, `interplay`, `multifaceted`, `nexus`, `delve`, `tapestry`, `pivotal`, `crucial`, `beacon`, `catalyst`, `linchpin`, `nuanced`, `holistic`, `underscores`, etc.) with plain words, precise technical nouns/verbs, or direct facts.
+
 **Everything else:**
-- Puffery vocabulary (delve, tapestry, pivotal, etc.): replace with plain word or concrete fact.
 - Rule-of-three lists: keep the strongest item, cut the rest unless all carry distinct information.
 - False ranges ("from X to Y"): if no meaningful midpoint exists, name the two things or cut one.
 - Hedged both-sidesing: commit. One opinion, stated, owned.
@@ -55,7 +79,7 @@ Banned escape hatches (count as new findings): "less about X than Y", "X matters
 - Preserve the author's meaning exactly. Flag factual errors; do not silently fix. Preserve all citations, footnotes, and wikilinks (`[[LinkName]]`) exactly — never delete or alter them during rewriting.
 
 ### 2.3: Verify Loop
-Re-run the full Phase 2.1 scan on the rewritten text. Fix and re-scan until zero pattern hits and the cadence check passes. Cap at 4 passes. If a pattern survives 4 passes, rewrite that sentence from scratch starting from its bare claim.
+Re-run the full Phase 2.1 scan on the rewritten text. Fix and re-scan until zero pattern hits and the cadence and perspective checks pass. Cap at 4 passes. If a pattern survives 4 passes, rewrite that sentence from scratch starting from its bare claim.
 
 ## Phase 3: The F*ck Slop Pass
 - Before delivering, run the verify loop (2.3) on your own output. Confirm the change log and the final text are both clean.
