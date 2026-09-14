@@ -10,6 +10,7 @@ When working in this workspace, you must adhere to the custom protocols defined 
 - **[GROUNDING_CITATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/GROUNDING_CITATION.md)**: Granular wikilink citations (`[[FileName]]`, page, line) for all claims.
 - **[OBSIDIAN_MARKUP.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/OBSIDIAN_MARKUP.md)**: Vault markup syntax rules (e.g. highlight-on-change, directive comments).
 - **[DRAFT_STRUCTURE.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/DRAFT_STRUCTURE.md)**: Standards for outlines, plans, and drafts.
+- **[VISUAL_AESTHETICS_PROTOCOL.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/VISUAL_AESTHETICS_PROTOCOL.md)**: Vintage cybernetics & non-Euclidean telemetry visual style rules, archetypes, and prompt blueprints.
 
 ## Tools & Scripts
 You have access to custom Python scripts under `.opencode/scripts/`:
