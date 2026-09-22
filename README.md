@@ -47,19 +47,31 @@ You don't need to be a programmer. If you can type a command in a terminal, you 
 
 ### 2. Add Winnow to your vault
 
-**For OpenCode setup:**
+**Recommended shared setup (OpenCode, Antigravity, ChatGPT, and Codex):**
 ```powershell
 cd your-obsidian-vault
 git clone https://github.com/Ajasra/winnow.git .opencode
+New-Item -ItemType SymbolicLink -Path .agents -Target .opencode
+New-Item -ItemType SymbolicLink -Path AGENTS.md -Target .opencode\AGENTS.md
+New-Item -ItemType SymbolicLink -Path GEMINI.md -Target .opencode\AGENTS.md
 ```
 
-**For Antigravity setup:**
-```powershell
-cd your-obsidian-vault
-git clone https://github.com/Ajasra/winnow.git .agents
+This keeps `.opencode/` as the single source of truth:
+
+- OpenCode reads its configuration directly from `.opencode/`.
+- Antigravity reads `GEMINI.md` and discovers the shared `.agents/` directory.
+- ChatGPT/Codex reads `AGENTS.md` and discovers repository skills under `.agents/skills/`.
+- Editing a protocol or skill in `.opencode/` updates every agent automatically.
+
+On Windows, symbolic-link creation may require Developer Mode or an elevated PowerShell session. On macOS or Linux, create the equivalent links with:
+
+```bash
+ln -s .opencode .agents
+ln -s .opencode/AGENTS.md AGENTS.md
+ln -s .opencode/AGENTS.md GEMINI.md
 ```
 
-Winnow is the configuration directory (`.opencode/` or `.agents/`) inside your vault. It does **not** include vault content — your notes live alongside it in `Concepts/`, `Sources/`, `Drafts/`, and `Inbox/`.
+Winnow is the `.opencode/` configuration directory inside your vault. It does **not** include vault content — your notes live alongside it in `Concepts/`, `Sources/`, `Drafts/`, and `Inbox/`.
 
 
 ### 3. Set up your vault
@@ -186,11 +198,15 @@ This repo is the `.opencode/` directory. When cloned into your vault, the full l
 your-obsidian-vault/
 ├── .opencode/                  # This repo — Winnow configuration
 │   ├── opencode.json           # Defines the winnow agent and its tools
+│   ├── AGENTS.md               # Canonical cross-agent workspace rules
 │   ├── skills/                 # Markdown files that define each skill's behavior
 │   ├── protocols/              # Writing and markup conventions
 │   ├── scripts/                # Python utilities (pdf_conv.py, arxiv_fetch.py)
 │   ├── tools/                  # TypeScript tool definitions
 │   └── README.md
+├── .agents -> .opencode/       # Shared skill path for compatible agents
+├── AGENTS.md -> .opencode/AGENTS.md  # ChatGPT/Codex instructions
+├── GEMINI.md -> .opencode/AGENTS.md  # Antigravity instructions
 ├── Inbox/                      # Drop PDFs here — Winnow watches this folder
 ├── Concepts/                   # Atomic notes extracted from sources
 │   ├── Terms/                  #   definitions, concepts, methods
