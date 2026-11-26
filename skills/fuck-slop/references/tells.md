@@ -8,7 +8,7 @@ grep -Ein -f /dev/stdin draft.txt <<'PATTERNS'
 PATTERNS
 ```
 
-When the text only exists in conversation, apply each pattern by hand. A match is a *finding*, not an automatic deletion — every finding goes through the Phase 2 triage in `SKILL.md`. Density matters: one em dash is nothing; one em dash plus a negative parallelism plus "operationalize this framework" in the same paragraph is a verdict.
+When the text only exists in conversation, apply each pattern by hand. A match is a *finding*, not an automatic deletion — every finding goes through the Phase 2 triage in `SKILL.md`. Density matters: one em dash is nothing; one em dash plus a negative parallelism plus "operationalize this framework" in the same paragraph is a verdict. While the literal regexes below target English tokens, every diagnostic category and structural check applies across **all languages** — target the underlying rhetorical move in any language, and watch for calqued English rhythm or syntax in non-English and translated prose.
 
 ---
 
@@ -88,15 +88,15 @@ LLMs optimize for *plausible completeness* by generating neat, evenly distribute
 ```
 
 **Structural Triage (Eyeball / Semantic Check):**
-- **The "Ouro Preto, São Paulo, and Montreal" Tell**: Check lists of cities, institutions, or domains. Did the author actually conduct equal-depth fieldwork in all three, or is the model generating an evenly balanced geographic triad for synthetic completeness?
-- **Asymmetric human reality**: Force situated commitment. Name the primary site and its specific friction or constraints (e.g., "Fieldwork focused on Ouro Preto, with validation checks in São Paulo"). If the triad is decorative balance, collapse to the actual sites or delete.
+- **Balanced Geographic Triad Tell**: Check lists of cities, institutions, or domains (e.g., "in City A, City B, and City C"). Did the author actually conduct equal-depth fieldwork in all three, or is the model generating an evenly balanced geographic triad for synthetic completeness?
+- **Asymmetric human reality**: Force situated commitment. Name the primary site and its specific friction or constraints (e.g., "Fieldwork focused on City A, with validation checks in City B"). If the triad is decorative balance, collapse to the actual sites or delete.
 - **Triads of domains**: Cut checklist triplets ("technical, ethical, and organizational dimensions") unless each domain is analyzed with distinct empirical data in the section that follows.
 
 ---
 
 ## 4. Broad, omnibus claims & uncommitted significance
 
-LLMs produce expansive significance claims that sound momentous but make no falsifiable claim, provide no effect size, and avoid taking a stance that could be contested.
+LLMs produce expansive significance claims that sound momentous but make no falsifiable claim, provide no effect size, and avoid taking a stance that could be contested. They also default to symbolic or cosmic escalation and press-release persuasion — inflating ordinary details into universal stakes or pitching the reader on why the subject matters.
 
 ```
 \b(profound|far-reaching|crucial) implications for (the future of|our understanding)\b
@@ -113,11 +113,16 @@ LLMs produce expansive significance claims that sound momentous but make no fals
 \ba deeper understanding of the\b
 \bbroader implications for the field\b
 \bremains an essential component of\b
+\bindelible (mark|imprint|impact)\b
+\b(turning point|watershed moment)\b
+\benduring legacy\b
+\bwhat (truly |really )?makes us human\b
 ```
 
 **Triage:**
 - Replace empty significance ("This has profound implications for...") with the actual empirical finding, exact delta, or mechanism.
 - State *what fails* if this finding is ignored.
+- Strip press-release framing and cosmic or symbolic elevation; stay anchored in concrete facts, production friction, or exact scope.
 - If the sentence is pure throat-clearing wrap-up or uncommitted filler, delete it entirely.
 
 ---
@@ -236,14 +241,17 @@ from [^.;]{3,50} to [^.;]{3,50}
 
 *Triage:* If you can name a meaningful midpoint along a real spectrum, it is a legitimate range and stays. If X and Y are just two loosely related examples, name them plainly or cut one.
 
-**Rule of three** — LLMs default to triplets to make thin analysis look thorough.
+**Rule of three / 3-layer illustrative lists** — LLMs default to triplets and three-layer lists to make thin analysis look thorough or simulate vivid completeness (e.g., *"trapped electrical charge inside a flash microchip, a magnetized grain on a hard drive platter, or a pulse of light warming a fiber-optic cable"*; *"every cleared buffer, every reset register, and every execution of undo"*).
 
 ```
 \b\w+, \w+, and \w+[.!?]
 \b(\w+ \w+), (\w+ \w+), and (\w+ \w+)
+\b(a|an|the|every) [^,;]{4,50}, (a|an|the|every) [^,;]{4,50}, (and|or) (a|an|the|every) [^.;]{4,50}\b
 ```
 
-*Triage:* Keep the single strongest item and cut the rest, or keep all three only if each carries distinct empirical evidence, and then break the symmetrical rhythm.
+*Triage:* 
+- Kill the triad. Keep the single most physically grounded, decisive example and cut the rest. 
+- If multiple examples are genuinely needed, limit to two asymmetrical, empirically specific instances or decouple them across distinct sentences. Never use rhythmic 3-layer symmetrical stacks.
 
 ---
 
@@ -279,8 +287,10 @@ No regex; measure or eyeball.
   ```
 
   Human prose mixes 4-word sentences with 30-word sentences. Variance should be obvious at a glance.
-- **Uniform sentence shape**: every sentence opens subject-first; no fragments, no questions, no inversions.
+- **Uniform sentence shape & background parcellation**: every sentence opens subject-first with no variation, OR the text overcorrects into *background parcellation* — chopping consecutive sentences into clipped fragments as baseline syntax instead of saving fragments for rare emphasis.
 - **Uniform paragraph length**: every paragraph 3–4 sentences.
+- **Orbital argumentation**: paragraphs that circle the topic sentence with metaphors, associations, or paraphrases without advancing the claim via new evidence, mechanics, or real qualification.
+- **Synonym cycling (elegant variation) & semantic tautology**: swapping a core technical or conceptual noun for forced synonyms across adjacent sentences (*system → framework → architecture → apparatus*) to avoid word repetition, while repeating the same underlying claim in different words. Repeat the exact canonical term; cut circular restatements.
 - **Plausible completeness vs. Situated commitment**: Real human writing reveals a single perspective with uneven depth (deep focus on the main experiment/argument, brief acknowledgment of periphery). Synthetic text spreads attention evenly across all possibilities to avoid being "wrong."
 - **Low specificity**: "many companies", "studies show", "experts agree", "recent research", "various factors" — generic where a human who knew the material would name names, numbers, dates. (Fix only with real specifics; never invent placeholders.)
 - **No friction**: nothing colloquial, no aside, no opinion held without a softener, nothing that risks disagreement.

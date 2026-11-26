@@ -101,7 +101,7 @@ Drag a PDF into `Inbox\`. Winnow converts it to readable Markdown and creates a 
 The **atomic-shatterer** skill takes a long paper and splits every concept into individual notes. Each note is classified as a **term**, **person**, or **claim** and routed to `Concepts/Terms/`, `Concepts/People/`, or `Concepts/Claims/`. One 30-page paper becomes 20-30 small, reusable notes, each linked back to the source.
 
 ### Review your writing
-Run the **socratic-reviewer** on a draft. It reads your chapter and returns a hard critique: weak arguments, missing evidence, unclear logic. Like a peer reviewer, but instant.
+Run the **paper-reviewer** on a draft. It reads your chapter and returns a hard critique: weak arguments, missing evidence, unclear logic, and hostile program-committee desk-reject risks. Like a peer reviewer, but instant.
 
 ### Audit your sources
 The **epistemic-auditor** scans your notes and drafts, flagging claims that lack citations, contradictions between sources, and logical gaps.
@@ -130,14 +130,14 @@ Winnow has two kinds of capabilities: **skills** (AI prompts that guide analysis
 |---|---|---|
 | `atomic-shatterer` | Breaks a long text into individual concept notes with `[[links]]` | You've just ingested a paper and want to mine it for ideas |
 | `epistemic-auditor` | Scans drafts for unsupported claims, contradictions, gaps | You're about to submit and want to catch weak spots |
-| `socratic-reviewer` | Peer-reviews a draft with aggressive, constructive criticism | You need an outside perspective on your argument |
+| `paper-reviewer` | Peer-reviews drafts with academic, hostile Socratic PC cut-pass, and CfP audits | You need a rigorous peer review or desk-reject triage |
 | `literature-synthesizer` | Weaves multiple source notes into a thematic mini-review | You're writing a lit review or introduction |
 | `brain-dump-distiller` | Converts messy transcripts or raw notes into structured Obsidian files | You recorded a lecture or brainstormed ideas |
 | `concept-linker` | Scans drafts for unlinked key terms and inserts `[[wikilinks]]` | You want to auto-link your draft to your Concepts vault |
 | `comparative-matrix` | Builds a comparison table from multiple source files | You're surveying methods, frameworks, or studies |
 | `fact-grounder` | Checks every assertion in a draft against your sources | You want to verify nothing was invented or misremembered |
 | `mermaid-mapper` | Generates a Mermaid.js flowchart of dependencies or steps | You need a visual map of how concepts relate |
-| `popular-translator` | Rewrites academic text into clear, engaging language | You're sharing your work with a broader audience |
+| `audience-transposer` | Rewrites dense manuscripts for WeChat, newsletters, Twitter/X, or popular science | You're sharing your work with a broader audience |
 | `presentation-writer` | Drafts a Marp Markdown slide deck with timed speaker notes | You need to prepare a talk (Academic, Public, Lightning) |
 | `metadata-harmonizer` | Parses raw files and adds standardized YAML frontmatter | Your notes have inconsistent or missing metadata |
 | `fuck-slop` | Strips AI-generated filler and polishes prose | You used AI to draft text and want it to sound human |
@@ -199,8 +199,11 @@ your-obsidian-vault/
 ├── .opencode/                  # This repo — Winnow configuration
 │   ├── opencode.json           # Defines the winnow agent and its tools
 │   ├── AGENTS.md               # Canonical cross-agent workspace rules
+│   ├── roles/                  # Scoped role blueprints (researcher, author, reviewer, editor)
+│   ├── agents/                 # Mirrored role definitions for cross-agent discovery
 │   ├── skills/                 # Markdown files that define each skill's behavior
-│   ├── protocols/              # Writing and markup conventions
+│   ├── protocols/              # Conventions and lazy-load router (`INDEX.md`)
+│   ├── templates/              # Project scaffolding templates (e.g. `project_ledger.template.md`)
 │   ├── scripts/                # Python utilities (pdf_conv.py, arxiv_fetch.py)
 │   ├── tools/                  # TypeScript tool definitions
 │   └── README.md
@@ -221,6 +224,17 @@ your-obsidian-vault/
 ```
 
 > **Separation of concerns**: the vault content (`Concepts/`, `Sources/`, `Drafts/`, `Inbox/`) is tracked by **your vault's git repo**. The `.opencode/` directory is tracked by **this repo**. They are independent — update Winnow without touching your research.
+
+### Scoped Roles
+
+To separate research ingestion, drafting, adversarial review, and editorial repair, Winnow defines four scoped role blueprints in `roles/` (mirrored byte-identically to `agents/`):
+
+| Role | Focus | Key Boundary |
+|---|---|---|
+| `winnow-researcher` | Literature ingestion, concept shattering, syntheses & graphs | Never drafts or modifies `Drafts/` prose |
+| `winnow-author` | Project ledgers, outlines, chapters, abstracts, titles & talks | Never alters `/Sources` or self-certifies readiness |
+| `winnow-reviewer` | Adversarial peer review, grounding, epistemic & translation QA | Read-only on manuscripts (omits `edit_file`); writes `Review_*.md` / `Audit_*.md` only |
+| `winnow-editor` | Delta integration, comment resolution, anti-slop, translation & skill maintenance | Never fabricates citations or alters core thesis without sign-off |
 
 ---
 
@@ -246,8 +260,8 @@ opencode run --agent winnow "Pull papers about 'second-order cybernetics' from a
 # Shatter a monolithic note into atomic Concept notes
 opencode run --agent winnow "Extract concepts from Sources/smith2024.md using the atomic-shatterer skill"
 
-# Socratic peer review of a draft chapter
-opencode run --agent winnow "Review drafts/paper/tracing-the-scar/chapter-02.md for logical contradictions using the socratic-reviewer"
+# Peer review of a draft chapter (hostile PC / Socratic mode)
+opencode run --agent winnow "Review drafts/paper/tracing-the-scar/chapter-02.md for logical contradictions using the paper-reviewer"
 ```
 
 **Build Presentations:**
@@ -345,7 +359,7 @@ Winnow writes to your real files. Protect yourself:
 
 - **Every file-modifying skill requires a git safety check** in Phase 0: commit before modifying, so you can always roll back.
 
-- **Work on copies.** Before running an aggressive skill like `socratic-reviewer`, duplicate your draft.
+- **Work on copies.** Before running an aggressive skill like `paper-reviewer`, duplicate your draft.
 
 - **Review before publishing.** Winnow reduces busywork, but you are the final editor. Always read the output before submitting.
 

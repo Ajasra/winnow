@@ -1,48 +1,39 @@
 ---
 name: skill-architect
 description: >
-  Inventories, creates, refactors, and migrates Winnow skills using strict directory structures.
-  Use when asked to create, update, or reorganize agent skills.
-concerns: [prose]
+  Inventories, creates, audits, refactors, and migrates Winnow skills using lean directory structures.
+  Use when asked to create, update, audit, or reorganize agent skills.
+concerns: []
 ---
-# Skill Architect Protocol
+# Skill Architect
 
-## Phase 0: Setup and Protocols
-- Read protocols matching `concerns` field in YAML frontmatter. Map concerns to files using the table in `.opencode/skills/skill-architect/references/sample-skill.md`.
-- Read `.opencode/skills/skill-architect/references/sample-skill.md` for layout constraints and the concerns→protocol mapping.
+## Standards
+- **Lean Budget**: Target `<= 60` lines per `SKILL.md`. Extract dense tables, rubrics, and pattern catalogs into `references/`.
+- **Optional Phases**: Use the blueprint in `references/sample-skill.md` for multi-phase workflows; headings and phases are optional for small utilities.
+- **No Unnecessary Overhead**: Do NOT force non-prose utility skills (e.g., PDF/citation fetchers, formatters) to load prose protocols or run `fuck-slop`.
+- **Single Protocol Router**: Resolve `concerns` via `.opencode/protocols/INDEX.md`. Never duplicate the protocol mapping table inside skills.
 
-## Phase 1: Ingest and Check
-1. Identify the task type:
-   - **Create**: new skill name provided, no existing directory.
-   - **Update**: existing skill directory found, modifications requested.
-   - **Migrate**: flat `.md` files found in `.opencode/skills/` with no matching directory.
-2. Validate skill name: kebab-case, no spaces, no special characters except hyphens.
+## Audit Rules
+1. **Single Clear Owner**: Flag and merge skills with overlapping triggers or duplicated workflows.
+2. **Zero Project-Spill**: Reject paper-specific titles, venues, examples, or project terms inside `.opencode/skills/` and `.opencode/protocols/`. Move those to project `ledger.md` or project-local `AGENTS.md`.
+3. **Role Sync**: When adding, renaming, or removing skills, verify `.opencode/roles/` and `.opencode/agents/` (when present) stay aligned.
 
-## Phase 2: Processing
+## Operations
 
-### Case A: Create New Skill
-1. Create directory: `.opencode/skills/[skill-name]/`.
-2. Write `SKILL.md` following the sample-skill blueprint:
-   - YAML frontmatter with `name`, `description`, and `concerns` (omit `concerns` if no protocols needed).
-   - Phase 0: Setup and Protocols (resolve from `concerns` field).
-   - Phase 1: Ingest and Check.
-   - Phase 2: Processing (numbered steps, active verbs).
-   - Phase 3: The F*ck Slop Pass.
-   - Phase 4: Output Execution (exact paths).
-3. Create `references/` or `examples/` subdirectories if needed.
+### Create
+1. Validate kebab-case name and confirm no existing skill owns the same trigger.
+2. Create `.opencode/skills/[skill-name]/SKILL.md` (`<= 60` lines) with `name`, `description`, and only genuinely needed `concerns` from `.opencode/protocols/INDEX.md`.
+3. Put heavy reference material in `references/` and examples in `examples/`.
 
-### Case B: Update Existing Skill
+### Update / Refactor
 1. Read `.opencode/skills/[skill-name]/SKILL.md`.
-2. Apply modifications. Preserve existing structure where it matches the template.
-3. Confirm all four Phase sections and the `concerns` field are present after edit.
+2. Trim bloat to `<= 60` lines by moving tables/specs to `references/`.
+3. Apply the three Audit Rules and verify YAML frontmatter (`name`, `description`).
 
-### Case C: Migrate Legacy Skills
-1. Find all files matching `.opencode/skills/*.md` without a corresponding directory.
-2. For each: create a matching directory, move the file into it as `SKILL.md`, delete the flat file.
+### Migrate Legacy Skills
+1. Find flat `.opencode/skills/*.md` files lacking a matching directory.
+2. Move each into `.opencode/skills/[skill-name]/SKILL.md` and remove the flat file.
 
-## Phase 3: The F*ck Slop Pass
-- Before writing any `SKILL.md`, scan the generated instructions against `.opencode/skills/fuck-slop/references/tells.md`. Fix all puffery, negative parallelisms, and hedged both-sidesing. Skill instructions must be mechanical, not conversational.
-
-## Phase 4: Output Execution
-- Write `SKILL.md` to `.opencode/skills/[skill-name]/SKILL.md`.
-- Confirm YAML frontmatter has valid `name`, `description`, and `concerns` fields. Confirm all phases use active verbs and numbered steps.
+## Output Check
+- Verify `SKILL.md` is `<= 60` lines, has valid frontmatter, uses active commands, and passes Zero Project-Spill and Single Clear Owner checks.
+- If the skill produces prose or editorial instructions, scan instructions against `.opencode/skills/fuck-slop/references/tells.md`.

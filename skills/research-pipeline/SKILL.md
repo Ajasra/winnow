@@ -25,7 +25,7 @@ concerns: [prose, citations]
 - Cross-check against existing vault content in `/Sources` and `/Drafts`.
 
 ### State 3: Review
-- If the user has an active draft in `Drafts/`, invoke the `socratic-reviewer` skill.
+- If the user has an active draft in `Drafts/`, invoke the `paper-reviewer` skill.
 - Test the draft against newly integrated concepts.
 
 ### State 4: Summary

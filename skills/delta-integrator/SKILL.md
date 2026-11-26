@@ -18,9 +18,14 @@ concerns: [prose, citations, collaboration]
 
 ## Phase 2: Processing
 
-### 2.1: Delta Analysis
+### 2.1: Delta Analysis & Pragmatic Intent Triage
 1. Extract every distinct critique, correction, or suggestion from the feedback file.
-2. For each feedback point, identify the exact section, paragraph, or line in the active draft that must be modified.
+2. Filter reviewer critiques into distinct operational categories before rewriting:
+   - **Hard Invariants & Grounding Bugs**: Broken file links, misattributed sources, caption discrepancies, or mathematical contradictions. *Must be corrected directly.*
+   - **Experiential Metaphors vs. Empirical Claims**: Reviewers often misclassify vivid sensory impressions or experiential descriptions as ungrounded empirical assertions. *Do NOT sanitize these into sterile disclaimers. Preserve the sensory metaphor while ensuring the technical mechanism remains distinct.*
+   - **Target Ambitions vs. Rigid Benchmarks**: Desired operational targets (e.g. framerates, latencies) flagged as unproven. *Reframe as aspirational design targets dependent on platform and environment, without deleting the performance goal.*
+3. For each feedback point, identify the exact section, paragraph, or line in the active draft that must be modified.
+4. **First-Person Studio Integrity**: Verify that revisions reinforce the practitioner's direct first-person perspective (`"I"`) rather than retreating into passive academic voice or detached second-person software documentation (`"you"`).
 
 ### 2.2: Systematic Revision
 1. Rewrite the targeted sections of the draft to resolve the feedback.

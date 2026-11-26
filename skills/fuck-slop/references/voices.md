@@ -1,9 +1,10 @@
 # Register Guide
 
-What "good" means per genre, what tells are fatal there, and what the de-slopped text should sound like. Use in Phase 0 (fix the target) and Phase 4 (register check). Two universal rules first:
+What "good" means per genre, what tells are fatal there, and what the de-slopped text should sound like. Use in Phase 0 (fix the target) and Phase 4 (register check). Three universal rules first:
 
 1. **Voice comes from commitment, not decoration.** A text sounds human when it asserts specific things a specific person believes, at the level of detail only someone who did the work would know. Slang, typos, and "personality" sprinkled on top do not produce this and read as humanizer-tool output.
 2. **Match the author, not a persona.** If the user supplied earlier writing or a draft with their own phrasing in it, keep their words wherever they survive the scan. De-slopping someone into a generic "casual" voice is just different slop.
+3. **Language-agnostic & detector-proof by substance.** Every genre profile applies across languages; in non-English or translated prose, strip calqued English cadence without sacrificing clean structure. Never inject artificial flaws or synonym swaps to game detectors—rewrite by meaning.
 
 ---
 
@@ -12,7 +13,7 @@ What "good" means per genre, what tells are fatal there, and what the de-slopped
 - **Goal**: precise claims, honest hedges, dense information, situated empirical grounding. Formality stays; puffery and institutional vaporware go.
 - **Fatal tells here**:
   - Abstract institutional phrasing: "operationalize this framework", "modular adaptation across varied urban topographies", "socio-technical ecosystem", "systemic integration".
-  - Symmetrical completeness triads: balanced triplets of cities/sites ("in Ouro Preto, São Paulo, and Montreal") or domains ("technical, ethical, and organizational dimensions") generated for artificial completeness.
+  - Symmetrical completeness triads: balanced triplets of cities/sites ("in City A, City B, and City C") or domains ("technical, ethical, and organizational dimensions") generated for artificial completeness.
   - Unhuman vocabulary: "grounded in", "operationalize", "delve", "interplay", "multifaceted", "nexus", "tapestry", "catalyst", "beacon", "linchpin", "nuanced", "holistic", "burgeoning".
   - Inflated significance & broad omnibus claims: "crucial implications for the field", "speaks to broader questions surrounding", "sheds light on the intricate interplay", citation-free superlatives.
   - Rule-of-three in abstracts, negative parallelism in intros ("X is not merely a tool but a fundamental…"), em-dash chains.
@@ -86,5 +87,5 @@ What "good" means per genre, what tells are fatal there, and what the de-slopped
 ## Academic-adjacent: cover letters, statements, grant prose
 
 - **Goal**: claims about the author backed by evidence, in formal register.
-- **Fatal tells here**: "passionate", "deeply committed", "unique perspective", "operationalize my vision", testament/tapestry vocabulary, rule-of-three trait lists, every paragraph ending with a not-X-but-Y synthesis, balanced omnibus site lists to feign universal scope.
+- **Fatal tells here**: "passionate", "deeply committed", "unique perspective", "operationalize my vision", testament/tapestry vocabulary, press-release or symbolic inflation, rule-of-three trait lists, every paragraph ending with a not-X-but-Y synthesis, balanced omnibus site lists to feign universal scope.
 - **De-slop moves**: every trait claim becomes an event ("I led X, which produced Y"). Keep formality; cut self-puffery and institutional vaporware. The reader has read ten thousand of these — only specifics differentiate.

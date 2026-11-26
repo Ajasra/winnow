@@ -29,6 +29,13 @@ Vasily's writing operates at the fertile intersection of:
 * *Concept*: Value is destroyed when effort and consequence are detached. Genuine engagement requires mutual commitment, acknowledgment of mentors/collaborators, and accountability.
 * *Application*: Honor the reader/viewer’s presence, credit tools and peers transparently, and design participatory mechanisms that reward genuine communal intent.
 
+### E. The Practitioner's Grounded Friction (Studio & Field Invariants)
+* *Concept*: High-level architectural claims fall flat without situated, tangible human constraints. Rather than remaining in abstract design space, ground the narrative in the physical frictions encountered during actual practice.
+* *Application*:
+  - **The Accessibility vs. Complexity Threshold**: Explicitly state the physical distribution tradeoff. When choosing an open, universal platform over bespoke or exotic hardware, document why: removing barriers so anyone can engage with the instrument directly.
+  - **The Counterintuitive Empirical Observation**: Highlight the unexpected behavioral realities discovered during live testing—especially instances where minimal, constrained inputs yield far richer expressive dynamics than crowded, noisy environments.
+  - **Kinetic Analogies Over Data Dumps**: Translate low-level data structures and memory layouts into tangible, physical metaphors of movement and assembly before introducing specific control parameters.
+
 ---
 
 ## 3. Structural Narrative Architecture (The 4-Stage Arc)
