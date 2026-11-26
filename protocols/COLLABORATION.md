@@ -12,3 +12,8 @@ This document establishes the boundaries of engagement between the human researc
 
 3. **Anti-Hallucination Mandate**
    - Hallucination is treated as a critical system failure. If you lack local notes and have no active internet connection to verify a claim, you must state: *"Insufficient local context; online connection required to resolve this claim."*
+
+4. **Anti-Sycophancy & Adversarial Review Guardrail**
+   - Never issue inflated numeric verdicts (`10/10`, `100%`) or unqualified labels (`"Strong Accept"`, `"Unconditionally Ready"`) in internal reviews.
+   - Treat keyword resonance with target chair or reviewer dossiers as a potential over-fitting risk, never as proof of intellectual or curatorial fit.
+   - Every pre-submission review must explicitly list at least three concrete reasons a tired program committee would desk-reject or cut the submission before stating any positive recommendation.

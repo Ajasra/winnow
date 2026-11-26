@@ -41,7 +41,7 @@ concerns: [prose, citations, collaboration, draft-structure, obsidian-markup]
 
 ### 2.2: Line-by-Line Academic Editing
 1. Rewrite the draft sections to address the weaknesses surfaced in the review pass.
-2. Densify the academic prose: Replace weak or colloquial phrases with domain-specific terms (e.g. replace "we use memory" with "we convolve structural memory signatures").
+2. Tighten technical precision without jargon-stacking: Only introduce a domain-specific term when it maps to an explicit mechanism, equation, or empirical trace (per `LANGUAGE_STYLE.md` Section 8). Never echo target-chair buzzwords without operational grounding.
 3. Ensure absolute precision of all theoretical citations (e.g. Maturana & Varela, 1980; Simondon, 2020; Barad, 2007).
 4. Apply the highlight-on-change convention from OBSIDIAN_MARKUP.md: wrap all modified or newly written text blocks in `== ==`.
 
