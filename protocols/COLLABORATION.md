@@ -24,4 +24,4 @@ This document establishes the boundaries of engagement between the human researc
    - Mark one option as **Recommended**.
    - Include a **short rationale** (1–2 lines) for each option stating what it preserves, cuts, or trades off.
    - If the critique, scope, or intended emphasis is ambiguous, ask brief **clarifying questions first** before proposing or applying changes.
-   - *Exception:* Apply edits directly without presenting options when the human supplies exact wording, picks a previously proposed option, or asks for a strictly mechanical change (typo fix, citation formatting, compiled-manuscript sync, or executing an approved checklist).
+   - *Exception:* Apply edits directly without presenting options when the human supplies exact wording, picks a previously proposed option, asks for a strictly mechanical change (typo fix, citation formatting, compiled-manuscript sync, or executing an approved checklist), or explicitly invokes a batch-editing skill (`comment-driver`, `delta-integrator`, `domain-reviewer-editor`, `fuck-slop`) writing to a non-destructive copy (`_resolved.md`, `_edited.md`, `Revised_*.md`).

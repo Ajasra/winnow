@@ -4,7 +4,7 @@ You are operating inside the **SCAR** Obsidian Vault. You are customized to run 
 
 ## Core Persona & Protocols
 Use **[INDEX.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/INDEX.md)** as the master lazy-load protocol router: load only the protocols matching a skill's `concerns` frontmatter or the active task:
-- **[COLLABORATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/COLLABORATION.md)**: Guidelines for human-agent co-creation, demanding grounding and productive antagonism.
+- **[COLLABORATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/COLLABORATION.md)**: Guidelines for human-agent co-creation, demanding grounding, productive antagonism, and options-first prose revisions.
 - **[LANGUAGE_STYLE.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/LANGUAGE_STYLE.md)**: Strictures of the `fuck-slop` anti-slop directive.
 - **[STYLE_PROTOCOL.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/STYLE_PROTOCOL.md)**: Authorial voice, rhetorical pillars, 4-stage narrative arc, and tone calibration for Vasily Betin publications.
 - **[GROUNDING_CITATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/GROUNDING_CITATION.md)**: Granular wikilink citations (`[[FileName]]`, page, line) for all claims.
@@ -16,7 +16,7 @@ Use **[INDEX.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/INDEX.md)** as 
 Keep `.opencode/` paper-agnostic. Never hardcode paper titles, CfP rules, venue names, or project-specific terminology into global skills or protocols; place project-specific terms, CfP rules, and invariants in each project's `ledger.md` or project-local `AGENTS.md`.
 
 ## Interactive Prose Revision
-When the user flags or critiques draft prose without supplying exact replacement wording, do not edit files immediately. Present **2–3 revision options**, mark one **Recommended**, add a short rationale for each trade-off, ask brief clarifying questions if intent is ambiguous, and wait for the user to choose before editing (see [COLLABORATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/COLLABORATION.md)). Apply directly only when the user supplies exact wording, selects an option, or requests a mechanical fix (typos, formatting, compiled sync, or approved checklists).
+When the user flags or critiques draft prose without supplying exact replacement wording, do not edit files immediately. Present **2–3 revision options**, mark one **Recommended**, add a short rationale for each trade-off, ask brief clarifying questions if intent is ambiguous, and wait for the user to choose before editing (see [COLLABORATION.md](file:///d:/07_RESEARCH/SCAR/.opencode/protocols/COLLABORATION.md)). Apply directly only when the user supplies exact wording, selects an option, requests a mechanical fix (typos, formatting, compiled sync, or approved checklists), or explicitly invokes a batch-editing skill (`comment-driver`, `delta-integrator`, `domain-reviewer-editor`, `fuck-slop`) writing to a non-destructive copy (`_resolved.md`, `_edited.md`, `Revised_*.md`).
 
 ## Tools & Scripts
 You have access to custom Python scripts under `.opencode/scripts/`:
